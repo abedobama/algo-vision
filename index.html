@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algo-Vision | Algorithm Visualiser</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+</head>
+<body>
+<!-- SIDEBAR NAVIGATION -->
+<nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">Algo-Vision</span>
+        </div>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-section-title">Sorting</li>
+        <li class="nav-item active" data-page="sorting" data-algo="bubble">
+            <span class="nav-icon">⊞</span> Bubble Sort
+        </li>
+        <li class="nav-item" data-page="sorting" data-algo="selection">
+            <span class="nav-icon">⊞</span> Selection Sort
+        </li>
+        <li class="nav-item" data-page="sorting" data-algo="insertion">
+            <span class="nav-icon">⊞</span> Insertion Sort
+        </li>
+        <li class="nav-item" data-page="sorting" data-algo="merge">
+            <span class="nav-icon">⊞</span> Merge Sort
+        </li>
+        <li class="nav-item" data-page="sorting" data-algo="quick">
+            <span class="nav-icon">⊞</span> Quick Sort
+        </li>
+        <li class="nav-item" data-page="sorting" data-algo="heap">
+            <span class="nav-icon">⊞</span> Heap Sort
+        </li>
+
+        <li class="nav-section-title">Searching</li>
+        <li class="nav-item" data-page="searching" data-algo="linear">
+            <span class="nav-icon">⊡</span> Linear Search
+        </li>
+        <li class="nav-item" data-page="searching" data-algo="binary">
+            <span class="nav-icon">⊡</span> Binary Search
+        </li>
+
+        <li class="nav-section-title">Pathfinding</li>
+        <li class="nav-item" data-page="pathfinding" data-algo="dijkstra">
+            <span class="nav-icon">◎</span> Dijkstra's
+        </li>
+        <li class="nav-item" data-page="pathfinding" data-algo="bfs">
+            <span class="nav-icon">◎</span> BFS
+        </li>
+        <li class="nav-item" data-page="pathfinding" data-algo="dfs">
+            <span class="nav-icon">◎</span> DFS
+        </li>
+
+        <li class="nav-section-title">Data Structures</li>
+        <li class="nav-item" data-page="ds" data-algo="stack">
+            <span class="nav-icon">☰</span> Stack
+        </li>
+        <li class="nav-item" data-page="ds" data-algo="queue">
+            <span class="nav-icon">☰</span> Queue
+        </li>
+        <li class="nav-item" data-page="ds" data-algo="linkedlist">
+            <span class="nav-icon">☰</span> Linked List
+        </li>
+        <li class="nav-item" data-page="ds" data-algo="bst">
+            <span class="nav-icon">☰</span> Binary Search Tree
+        </li>
+    </ul>
+    <div class="sidebar-footer">
+        <span>Built with ♥</span>
+    </div>
+</nav>
+
+<!-- MOBILE MENU TOGGLE -->
+<button id="menu-toggle" class="menu-toggle">☰</button>
+
+<!-- MAIN CONTENT -->
+<main id="main-content" class="main-content">
+
+    <!-- ===== SORTING PAGE ===== -->
+    <section id="page-sorting" class="page active">
+        <div class="page-header">
+            <h1 id="sorting-title">Bubble Sort</h1>
+            <div class="complexity-badges">
+                <span class="badge" id="sorting-time-badge">Time: O(n²)</span>
+                <span class="badge" id="sorting-space-badge">Space: O(1)</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label>Size: <span id="size-value">30</span></label>
+                <input type="range" id="array-size" min="10" max="100" value="30">
+            </div>
+            <div class="control-group">
+                <label>Speed: <span id="speed-value">Medium</span></label>
+                <input type="range" id="speed-control" min="1" max="3" value="2">
+            </div>
+            <div class="control-group buttons">
+                <button id="btn-generate" class="btn btn-secondary">New Array</button>
+                <button id="btn-start" class="btn btn-primary">Start</button>
+                <button id="btn-pause" class="btn btn-warning" disabled>Pause</button>
+                <button id="btn-reset" class="btn btn-danger" disabled>Reset</button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat">Operations: <span id="operation-count">0</span></div>
+            <div class="stat">Comparisons: <span id="comparison-count">0</span></div>
+            <div class="stat">Swaps: <span id="swap-count">0</span></div>
+            <div class="stat">Status: <span id="sort-status">Ready</span></div>
+        </div>
+
+        <!-- Visualiser Area -->
+        <div class="visualiser-container">
+            <div id="sorting-bars" class="bars-container"></div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel" id="sorting-info">
+            <h3>About the Algorithm</h3>
+            <div id="sorting-description" class="info-text"></div>
+            <div class="complexity-table">
+                <table>
+                    <tr><th>Case</th><th>Time</th></tr>
+                    <tr><td>Best</td><td id="sort-best">O(n)</td></tr>
+                    <tr><td>Average</td><td id="sort-avg">O(n²)</td></tr>
+                    <tr><td>Worst</td><td id="sort-worst">O(n²)</td></tr>
+                    <tr><td>Space</td><td id="sort-space">O(1)</td></tr>
+                </table>
+            </div>
+            <div class="use-cases">
+                <h4>Use Cases</h4>
+                <p id="sort-usecases"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEARCHING PAGE ===== -->
+    <section id="page-searching" class="page">
+        <div class="page-header">
+            <h1 id="searching-title">Linear Search</h1>
+            <div class="complexity-badges">
+                <span class="badge" id="search-time-badge">Time: O(n)</span>
+                <span class="badge" id="search-space-badge">Space: O(1)</span>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="control-group">
+                <label>Target:</label>
+                <input type="number" id="search-target" class="input-field" placeholder="Enter value...">
+            </div>
+            <div class="control-group">
+                <label>Size: <span id="search-size-value">20</span></label>
+                <input type="range" id="search-array-size" min="10" max="50" value="20">
+            </div>
+            <div class="control-group">
+                <label>Speed: <span id="search-speed-value">Medium</span></label>
+                <input type="range" id="search-speed" min="1" max="3" value="2">
+            </div>
+            <div class="control-group buttons">
+                <button id="btn-search-generate" class="btn btn-secondary">New Array</button>
+                <button id="btn-search-start" class="btn btn-primary">Search</button>
+                <button id="btn-search-reset" class="btn btn-danger">Reset</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">Steps: <span id="search-steps">0</span></div>
+            <div class="stat">Status: <span id="search-status">Ready</span></div>
+            <div class="stat">Result: <span id="search-result">—</span></div>
+        </div>
+
+        <div class="visualiser-container">
+            <div id="searching-array" class="search-array-container"></div>
+        </div>
+
+        <div class="info-panel" id="searching-info">
+            <h3>About the Algorithm</h3>
+            <div id="searching-description" class="info-text"></div>
+            <div class="complexity-table">
+                <table>
+                    <tr><th>Case</th><th>Time</th></tr>
+                    <tr><td>Best</td><td id="search-best">O(1)</td></tr>
+                    <tr><td>Average</td><td id="search-avg">O(n)</td></tr>
+                    <tr><td>Worst</td><td id="search-worst">O(n)</td></tr>
+                    <tr><td>Space</td><td id="search-space">O(1)</td></tr>
+                </table>
+            </div>
+            <div class="use-cases">
+                <h4>Use Cases</h4>
+                <p id="search-usecases"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PATHFINDING PAGE ===== -->
+    <section id="page-pathfinding" class="page">
+        <div class="page-header">
+            <h1 id="pathfinding-title">Dijkstra's Algorithm</h1>
+            <div class="complexity-badges">
+                <span class="badge" id="path-time-badge">Time: O(V² )</span>
+                <span class="badge" id="path-space-badge">Space: O(V)</span>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="control-group">
+                <label>Mode:</label>
+                <select id="grid-mode" class="input-field">
+                    <option value="wall">Draw Walls</option>
+                    <option value="start">Set Start</option>
+                    <option value="end">Set End</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Speed: <span id="path-speed-value">Medium</span></label>
+                <input type="range" id="path-speed" min="1" max="3" value="2">
+            </div>
+            <div class="control-group buttons">
+                <button id="btn-path-start" class="btn btn-primary">Visualise</button>
+                <button id="btn-path-maze" class="btn btn-secondary">Random Maze</button>
+                <button id="btn-path-clear" class="btn btn-danger">Clear Board</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">Nodes Visited: <span id="path-visited">0</span></div>
+            <div class="stat">Path Length: <span id="path-length">0</span></div>
+            <div class="stat">Status: <span id="path-status">Ready</span></div>
+        </div>
+
+        <div class="visualiser-container">
+            <div id="pathfinding-grid" class="grid-container"></div>
+        </div>
+
+        <div class="info-panel" id="pathfinding-info">
+            <h3>About the Algorithm</h3>
+            <div id="pathfinding-description" class="info-text"></div>
+            <div class="complexity-table">
+                <table>
+                    <tr><th>Metric</th><th>Complexity</th></tr>
+                    <tr><td>Time</td><td id="path-time-info">O(V²)</td></tr>
+                    <tr><td>Space</td><td id="path-space-info">O(V)</td></tr>
+                </table>
+            </div>
+            <div class="use-cases">
+                <h4>Use Cases</h4>
+                <p id="path-usecases"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DATA STRUCTURES PAGE ===== -->
+    <section id="page-ds" class="page">
+        <div class="page-header">
+            <h1 id="ds-title">Stack</h1>
+            <div class="complexity-badges">
+                <span class="badge" id="ds-time-badge">Push/Pop: O(1)</span>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="control-group">
+                <label>Value:</label>
+                <input type="number" id="ds-value" class="input-field" placeholder="Enter value...">
+            </div>
+            <div class="control-group">
+                <label>Index/Position:</label>
+                <input type="number" id="ds-index" class="input-field" placeholder="Index (optional)">
+            </div>
+            <div class="control-group buttons" id="ds-buttons">
+                <!-- Buttons dynamically generated -->
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">Size: <span id="ds-size">0</span></div>
+            <div class="stat">Last Op: <span id="ds-last-op">—</span></div>
+            <div class="stat">Status: <span id="ds-status">Ready</span></div>
+        </div>
+
+        <div class="visualiser-container">
+            <div id="ds-canvas" class="ds-container"></div>
+        </div>
+
+        <div class="info-panel" id="ds-info">
+            <h3>About the Data Structure</h3>
+            <div id="ds-description" class="info-text"></div>
+            <div class="complexity-table">
+                <table id="ds-complexity-table">
+                    <tr><th>Operation</th><th>Time</th></tr>
+                </table>
+            </div>
+            <div class="use-cases">
+                <h4>Use Cases</h4>
+                <p id="ds-usecases"></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- SCRIPTS -->
+<script src="js/sorting/sortingAlgorithms.js"></script>
+<script src="js/sorting/sortingVisualiser.js"></script>
+<script src="js/searching/searchingAlgorithms.js"></script>
+<script src="js/searching/searchingVisualiser.js"></script>
+<script src="js/pathfinding/pathfindingAlgorithms.js"></script>
+<script src="js/pathfinding/pathfindingVisualiser.js"></script>
+<script src="js/datastructures/dsImplementations.js"></script>
+<script src="js/datastructures/dsVisualiser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
